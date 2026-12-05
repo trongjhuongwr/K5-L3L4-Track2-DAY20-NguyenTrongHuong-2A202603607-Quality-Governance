@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "case": "minor_rename",
+      "core": "BLOCK",
+      "core_reason": "BREAKING_REQUIRES_MAJOR",
+      "breaking_exit": 1,
+      "ci_exit": 0,
+      "junit_file": "dcc_minor_rename.xml"
+    },
+    {
+      "case": "major_unapproved",
+      "core": "BLOCK",
+      "core_reason": "MISSING_CONSUMER_APPROVAL",
+      "breaking_exit": 1,
+      "ci_exit": 0,
+      "junit_file": "dcc_major_unapproved.xml"
+    },
+    {
+      "case": "major_approved",
+      "core": "PASS",
+      "core_reason": "MIGRATION_VERIFIED",
+      "breaking_exit": 1,
+      "ci_exit": 0,
+      "junit_file": "dcc_major_approved.xml"
+    }
+  ],
+  "explanation": "datacontract-cli kiểm tra tương thích cấu trúc schema và test server DuckDB nhưng không kiểm tra registry phê duyệt consumer (approvals.json) hay digest SHA-256 như cổng core contract_gate."
+}
